@@ -1,21 +1,21 @@
-import { useEffect, useState } from "react";
-import { apiRequest } from "./api/client.js";
+import { Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout.jsx";
+import ComingSoon from "./pages/ComingSoon.jsx";
+import Home from "./pages/Home.jsx";
+import NotFound from "./pages/NotFound.jsx";
 
-// Phase 1 placeholder: confirms the front-end can reach the Flask API.
-// Replaced by the router and real pages in phase 4.
+/** Client-side routes. Every page shares the Layout (navbar + footer). */
 export default function App() {
-  const [status, setStatus] = useState("checking…");
-
-  useEffect(() => {
-    apiRequest("/health")
-      .then((data) => setStatus(`API ${data.status}, database ${data.database}`))
-      .catch((err) => setStatus(err.message));
-  }, []);
-
   return (
-    <main style={{ padding: "2rem" }}>
-      <h1>Café Fausse</h1>
-      <p>Backend status: {status}</p>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="menu" element={<ComingSoon title="Menu" />} />
+        <Route path="reservations" element={<ComingSoon title="Reservations" />} />
+        <Route path="about" element={<ComingSoon title="About Us" />} />
+        <Route path="gallery" element={<ComingSoon title="Gallery" />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }

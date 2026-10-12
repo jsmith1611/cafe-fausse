@@ -1,0 +1,29 @@
+.newsletter__row {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.newsletter__row .input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.newsletter__row .btn {
+  flex: 0 0 auto;
+}
+
+.newsletter__status {
+  min-height: 1.5em;
+  margin: var(--space-xs) 0 0;
+  font-size: 0.88rem;
+}
+
+.newsletter__status.is-success {
+  color: var(--color-success);
+}
+
+@media (max-width: 420px) {
+  .newsletter__row {
+    flex-direction: column;
+  }
+}

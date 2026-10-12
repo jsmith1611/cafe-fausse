@@ -1,0 +1,50 @@
+.contact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-lg);
+}
+
+.contact--compact {
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.contact__title {
+  margin-bottom: var(--space-xs);
+  color: var(--color-gold);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.contact address {
+  font-style: normal;
+}
+
+.contact a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.contact a:hover {
+  color: var(--color-gold-light);
+}
+
+.contact__hours {
+  margin: 0;
+}
+
+.contact__hours div + div {
+  margin-top: var(--space-xs);
+}
+
+.contact__hours dt {
+  color: var(--color-text);
+}
+
+.contact__hours dd {
+  margin: 0;
+  color: var(--color-muted);
+}

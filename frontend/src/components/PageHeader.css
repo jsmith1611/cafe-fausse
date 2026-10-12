@@ -1,0 +1,21 @@
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  min-height: 46vh;
+  padding: calc(var(--nav-height) + var(--space-xl)) 0 var(--space-xl);
+  background:
+    linear-gradient(180deg, rgba(20, 17, 14, 0.55) 0%, rgba(20, 17, 14, 0.92) 100%),
+    var(--page-header-image, none) center / cover no-repeat,
+    var(--color-surface);
+  text-align: center;
+}
+
+.page-header__content {
+  max-width: 760px;
+}
+
+.page-header__subtitle {
+  margin: 0 auto;
+  color: var(--color-muted);
+  font-size: 1.1rem;
+}
