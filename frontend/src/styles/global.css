@@ -1,0 +1,13 @@
+/* Global theme — expanded in phase 4. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #1c1a17;
+  color: #f3ece0;
+}
