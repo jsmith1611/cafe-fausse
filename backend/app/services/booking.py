@@ -135,7 +135,9 @@ def _book_once(customer, guests, slot):
     # Layer 1: only one booking transaction per slot at a time. Released on commit/rollback.
     db.session.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": _slot_lock_key(slot)})
 
-    customer_id = upsert_customer(customer["email"], customer["name"], customer["phone"])
+    customer_id = upsert_customer(
+        customer["email"], customer["name"], customer["phone"], newsletter=customer["newsletter"]
+    )
 
     already_booked = (
         db.session.query(Reservation.reservation_id).filter_by(customer_id=customer_id, time_slot=slot).first()
@@ -176,6 +178,8 @@ def create_reservation(data):
         "name": clean_name(data.get("name")),
         "email": clean_email(data.get("email")),
         "phone": clean_phone(data.get("phone")),
+        # Optional opt-in checkbox on the reservation form; never opts anyone out.
+        "newsletter": data.get("newsletter") is True,
     }
     guests = clean_guests(data.get("guests"), MAX_GUESTS)
     slot = parse_time_slot(data.get("time_slot"))
@@ -200,6 +204,7 @@ def create_reservation(data):
         "name": customer["name"],
         "email": customer["email"],
         "guests": reservation.number_of_guests,
+        "newsletter": customer["newsletter"],
         "table_number": reservation.table_number,
         "time_slot": reservation.time_slot.isoformat(timespec="minutes"),
         "time_label": format_time(reservation.time_slot),

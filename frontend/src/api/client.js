@@ -9,7 +9,8 @@ export async function apiRequest(path, options = {}) {
       headers: { "Content-Type": "application/json" },
       ...options,
     });
-  } catch {
+  } catch (err) {
+    if (err.name === "AbortError") throw err; // request cancelled on purpose; callers ignore it
     throw new Error("We couldn't reach the server. Please check your connection and try again.");
   }
 

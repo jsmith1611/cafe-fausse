@@ -1,0 +1,89 @@
+.reservation-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.reservation-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.reservation-form__group legend {
+  margin-bottom: var(--space-md);
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.reservation-form__row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.4fr 1fr;
+  gap: var(--space-md);
+  align-items: start;
+}
+
+.reservation-form__row--2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Native date picker icon and select arrow look right on a dark background */
+.reservation-form .input {
+  color-scheme: dark;
+}
+
+.reservation-form select.input:disabled {
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+.field-hint {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.optional {
+  color: var(--color-muted);
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--color-gold);
+}
+
+.reservation-form__submit {
+  align-self: flex-start;
+  min-width: 220px;
+}
+
+.reservation-form .alert:focus {
+  outline: none;
+}
+
+@media (max-width: 720px) {
+  .reservation-form__row,
+  .reservation-form__row--2 {
+    grid-template-columns: 1fr;
+  }
+
+  .reservation-form__submit {
+    align-self: stretch;
+  }
+}
