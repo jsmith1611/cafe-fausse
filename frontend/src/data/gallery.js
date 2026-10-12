@@ -15,8 +15,8 @@ const unsplash = (name, slug) => ({ name, url: `https://unsplash.com/photos/${sl
 export const GALLERY_IMAGES = [
   {
     src: "/images/home-cafe-fausse.webp",
-    width: 1792,
-    height: 1024,
+    width: 1600,
+    height: 914,
     category: "interior",
     title: "The Grand Dining Room",
     alt: "The Café Fausse dining room with ornate gilded ceilings, crystal chandeliers and set tables",
@@ -31,8 +31,8 @@ export const GALLERY_IMAGES = [
   },
   {
     src: "/images/bts-chef-plating.webp",
-    width: 1200,
-    height: 1847,
+    width: 910,
+    height: 1400,
     category: "events",
     title: "At the Pass",
     alt: "A chef carefully plating a dish beneath copper kitchen lamps",
@@ -57,8 +57,8 @@ export const GALLERY_IMAGES = [
   },
   {
     src: "/images/dish-vegetable-risotto.webp",
-    width: 1200,
-    height: 1799,
+    width: 934,
+    height: 1400,
     category: "dishes",
     title: "Vegetable Risotto",
     alt: "Creamy mushroom risotto garnished with parsley in a dark bowl",
@@ -66,8 +66,8 @@ export const GALLERY_IMAGES = [
   },
   {
     src: "/images/gallery-cafe-interior.webp",
-    width: 1792,
-    height: 1024,
+    width: 1600,
+    height: 914,
     category: "interior",
     title: "Evening Service",
     alt: "The dining room set for evening service with white linens and floral centerpieces",
@@ -83,8 +83,8 @@ export const GALLERY_IMAGES = [
   },
   {
     src: "/images/dish-tiramisu.webp",
-    width: 1200,
-    height: 1600,
+    width: 1050,
+    height: 1400,
     category: "dishes",
     title: "Tiramisu",
     alt: "A slice of tiramisu with cream rosettes and cocoa dusting",
@@ -92,8 +92,8 @@ export const GALLERY_IMAGES = [
   },
   {
     src: "/images/event-wine-service.webp",
-    width: 1200,
-    height: 1800,
+    width: 933,
+    height: 1400,
     category: "events",
     title: "Wine Service",
     alt: "Red wine being decanted into glasses at a table",
@@ -110,8 +110,8 @@ export const GALLERY_IMAGES = [
   },
   {
     src: "/images/drink-red-wine.webp",
-    width: 1200,
-    height: 1799,
+    width: 934,
+    height: 1400,
     category: "dishes",
     title: "Italian Reds",
     alt: "A glass of red wine on a table set for dinner",

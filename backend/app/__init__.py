@@ -11,7 +11,7 @@ from .services.validation import ApiError
 
 
 def create_app(config_class=Config):
-    app = Flask(__name__)
+    app = Flask(__name__, static_folder=None)  # static files come from the React build instead
     app.config.from_object(config_class)
 
     db.init_app(app)
@@ -20,12 +20,14 @@ def create_app(config_class=Config):
 
     from . import models  # noqa: F401  (registers models with SQLAlchemy/Alembic)
     from .cli import register_cli
+    from .frontend import register_frontend
     from .routes.health import bp as health_bp
     from .routes.newsletter import bp as newsletter_bp
     from .routes.reservations import bp as reservations_bp
 
     for bp in (health_bp, reservations_bp, newsletter_bp):
         app.register_blueprint(bp, url_prefix="/api")
+    register_frontend(app)
     register_cli(app)
     register_error_handlers(app)
     return app

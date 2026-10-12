@@ -3,10 +3,12 @@
     flask fill-slot 2026-10-20T19:00            book every free table in a slot
     flask fill-slot 2026-10-20T19:00 --leave 1  leave exactly one table free
     flask clear-demo                            remove all demo bookings/customers
+    flask reset-db                              delete ALL data and restart IDs at 1
 """
 import random
 
 import click
+from sqlalchemy import text
 
 from .extensions import db
 from .models import TOTAL_TABLES, Customer, Reservation
@@ -18,6 +20,14 @@ DEMO_EMAIL_PATTERN = "demo+%@example.com"
 
 
 def register_cli(app):
+    @app.cli.command("reset-db")
+    @click.confirmation_option(prompt="This deletes ALL customers and reservations. Continue?")
+    def reset_db():
+        """Empty both tables and restart IDs at 1 (e.g. before recording a demo)."""
+        db.session.execute(text("TRUNCATE reservations, customers RESTART IDENTITY CASCADE"))
+        db.session.commit()
+        click.echo("Database reset: customers and reservations are empty; IDs restart at 1.")
+
     @app.cli.command("fill-slot")
     @click.argument("time_slot")
     @click.option("--leave", default=0, show_default=True, help="Number of tables to leave free.")
