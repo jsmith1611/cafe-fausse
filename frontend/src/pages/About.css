@@ -1,0 +1,141 @@
+/* ---------- Story ---------- */
+
+.story {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.story__lead {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.55;
+}
+
+.story__image {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.story__image img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--color-border);
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: var(--space-sm);
+  padding-left: var(--space-md);
+}
+
+.timeline__year {
+  color: var(--color-gold);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+/* ---------- Mission ---------- */
+
+.mission {
+  max-width: 860px;
+  text-align: center;
+}
+
+.mission blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+/* ---------- Founders ---------- */
+
+.founders {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg);
+}
+
+.founder {
+  padding: var(--space-xl) var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.founder__monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  margin-bottom: var(--space-md);
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  color: var(--color-gold);
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-style: italic;
+}
+
+.founder__role {
+  margin-bottom: var(--space-md);
+  color: var(--color-gold);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---------- Commitments ---------- */
+
+.commitments {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.commitment {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-gold);
+}
+
+.commitment__number {
+  display: block;
+  margin-bottom: var(--space-xs);
+  color: var(--color-gold);
+  font-family: var(--font-display);
+  font-size: 2rem;
+}
+
+.about-cta {
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .story,
+  .founders,
+  .commitments {
+    grid-template-columns: 1fr;
+  }
+
+  .story__image img {
+    aspect-ratio: 16 / 10;
+  }
+}

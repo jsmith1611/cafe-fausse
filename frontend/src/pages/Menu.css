@@ -1,0 +1,140 @@
+/* ---------- Category jump links ---------- */
+
+.menu-nav {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 10;
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(20, 17, 14, 0.96);
+  backdrop-filter: blur(6px);
+}
+
+.menu-nav__list {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  margin: 0 auto;
+  padding-block: var(--space-sm);
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.menu-nav__list a {
+  display: block;
+  padding: 0.35rem 0;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu-nav__list a:hover {
+  color: var(--color-gold-light);
+}
+
+/* ---------- Categories ---------- */
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  padding-block: var(--space-2xl);
+}
+
+.menu-category {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: var(--space-xl);
+  /* Leave room for the fixed navbar and sticky category bar when jumping here */
+  scroll-margin-top: calc(var(--nav-height) + 80px);
+}
+
+.menu-category--reverse .menu-category__image {
+  order: 2;
+}
+
+.menu-category__image {
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.menu-category__image img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.menu-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-item__header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+}
+
+.menu-item__name {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+/* Dotted leader line between dish name and price, as on a printed menu */
+.menu-item__leader {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 1px dotted var(--color-border);
+  transform: translateY(-0.3rem);
+}
+
+.menu-item__price {
+  color: var(--color-gold);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+
+.menu-item__description {
+  margin: 0.2rem 0 0;
+  color: var(--color-muted);
+}
+
+.menu-cta {
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .menu-nav__list {
+    justify-content: flex-start;
+    gap: var(--space-md);
+  }
+
+  .menu {
+    gap: var(--space-xl);
+    padding-block: var(--space-xl);
+  }
+
+  .menu-category {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .menu-category--reverse .menu-category__image {
+    order: 0;
+  }
+
+  .menu-category__image img {
+    aspect-ratio: 16 / 9;
+  }
+}
