@@ -87,8 +87,8 @@ export default function About() {
               src="/images/bts-chef-plating.webp"
               alt="A chef carefully plating a dish beneath copper kitchen lamps"
               loading="lazy"
-              width="1200"
-              height="1847"
+              width="910"
+              height="1400"
             />
           </figure>
         </div>
