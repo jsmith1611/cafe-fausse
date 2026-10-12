@@ -41,3 +41,15 @@ def test_later_reservation_keeps_newsletter_opt_in(client):
     customer = db.session.query(Customer).one()
     assert customer.newsletter_signup is True
     assert customer.customer_name == "Ada Lovelace"
+
+
+def test_reservation_can_opt_in_to_newsletter(client):
+    resp = client.post("/api/reservations", json=reservation_payload(newsletter=True))
+    assert resp.status_code == 201
+    assert resp.get_json()["newsletter"] is True
+    assert db.session.query(Customer).one().newsletter_signup is True
+
+
+def test_reservation_without_opt_in_leaves_newsletter_off(client):
+    client.post("/api/reservations", json=reservation_payload(newsletter="yes"))  # only a real true opts in
+    assert db.session.query(Customer).one().newsletter_signup is False
