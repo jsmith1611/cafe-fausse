@@ -10,7 +10,9 @@ export default function Navbar() {
   const { pathname } = useLocation();
 
   // Close the mobile menu whenever the route changes.
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
