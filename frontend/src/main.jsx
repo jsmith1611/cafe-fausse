@@ -1,3 +1,7 @@
+/**
+ * Front-end entry point (loaded by index.html): renders <App /> inside the
+ * router and an error boundary, and loads the global stylesheet.
+ */
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";

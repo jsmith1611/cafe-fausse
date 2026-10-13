@@ -3,6 +3,10 @@ import { Component } from "react";
 /**
  * Catches unexpected rendering errors so visitors see a friendly message
  * instead of a blank page (NFR-6). Must be a class component per React's API.
+ * Wraps the whole app in main.jsx.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} props.children The app to render while nothing has gone wrong.
  */
 export default class ErrorBoundary extends Component {
   state = { hasError: false };

@@ -2,7 +2,14 @@ import { useEffect, useRef } from "react";
 import { RESTAURANT } from "../data/restaurant.js";
 import "./ReservationConfirmation.css";
 
-/** Success message shown after a booking (FR-9), including the assigned table (FR-8). */
+/**
+ * Success message shown after a booking (FR-9), including the assigned table (FR-8).
+ * Focus moves to the heading so screen-reader users hear the result.
+ *
+ * @param {object} props
+ * @param {object} props.reservation Confirmation returned by POST /api/reservations.
+ * @param {() => void} props.onBookAnother Called by the "Make Another Reservation" button.
+ */
 export default function ReservationConfirmation({ reservation, onBookAnother }) {
   const headingRef = useRef(null);
 

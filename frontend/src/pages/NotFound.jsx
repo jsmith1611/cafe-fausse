@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import PageHeader from "../components/PageHeader.jsx";
 import useDocumentTitle from "../hooks/useDocumentTitle.js";
 
+/** Shown for any URL that doesn't match a page (the "*" route in App.jsx), with a link home. */
 export default function NotFound() {
   useDocumentTitle("Page Not Found");
   return (

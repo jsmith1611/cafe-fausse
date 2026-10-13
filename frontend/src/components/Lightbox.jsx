@@ -1,13 +1,6 @@
 import { useEffect, useRef } from "react";
 import "./Lightbox.css";
 
-/**
- * Full-screen image viewer (FR-13).
- *
- * Built on the native <dialog> element, which traps focus and closes on
- * Escape. Adds: arrow-key / button / swipe navigation, click-outside-to-close,
- * page scroll lock, and returning focus to the thumbnail that opened it.
- */
 const SWIPE_MIN_PX = 50; // horizontal distance that counts as a swipe
 
 /**
@@ -16,6 +9,13 @@ const SWIPE_MIN_PX = 50; // horizontal distance that counts as a swipe
  */
 const ICON_PATHS = { prev: "M15.5 5L8.5 12l7 7", next: "M8.5 5l7 7-7 7", close: "M6 6l12 12M18 6L6 18" };
 
+/**
+ * One of the lightbox's button icons; decorative, so hidden from screen readers
+ * (each button has its own aria-label).
+ *
+ * @param {object} props
+ * @param {"prev"|"next"|"close"} props.name Which icon to draw.
+ */
 function Icon({ name }) {
   return (
     <svg className="lightbox__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -24,6 +24,22 @@ function Icon({ name }) {
   );
 }
 
+/**
+ * Full-screen image viewer (FR-13).
+ *
+ * Built on the native <dialog> element, which traps focus and closes on
+ * Escape. Adds: arrow-key / button / swipe navigation, click-outside-to-close,
+ * page scroll lock, and returning focus to the thumbnail that opened it.
+ * Layout (Lightbox.css): side arrows on tablets/desktops and phones in
+ * landscape; a fixed bottom bar with caption and arrows on phones in portrait.
+ *
+ * @param {object} props
+ * @param {Array<{src: string, alt: string, title: string, credit?: {name: string, url: string}}>} props.images
+ *   Photos the viewer can move between (the gallery's current filter).
+ * @param {number|null} props.index Position of the photo to show, or null when closed.
+ * @param {() => void} props.onClose Called on Escape, the close button, or a click/tap outside the photo.
+ * @param {(index: number) => void} props.onNavigate Called with the new position (wraps around at either end).
+ */
 export default function Lightbox({ images, index, onClose, onNavigate }) {
   const dialogRef = useRef(null);
   const touchStart = useRef(null);

@@ -30,6 +30,10 @@ function validate(form) {
  * 3. Fully booked times stay selectable on purpose: the server is the one that
  *    checks availability, and submitting a full slot shows its "fully booked,
  *    please choose another time" message (FR-9). The list then refreshes.
+ *
+ * @param {object} props
+ * @param {(confirmation: object) => void} props.onConfirmed Called after a successful booking with the
+ *   API's confirmation (reservation_id, table_number, time_label, date_label, guests, name, email, newsletter).
  */
 export default function ReservationForm({ onConfirmed }) {
   const today = restaurantToday();

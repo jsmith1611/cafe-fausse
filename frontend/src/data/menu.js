@@ -46,4 +46,5 @@ export const MENU = [
 
 const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
+/** Formats a menu price as US dollars, e.g. 8.5 -> "$8.50". */
 export const formatPrice = (price) => currency.format(price);
