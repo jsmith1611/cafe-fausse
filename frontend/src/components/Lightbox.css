@@ -153,7 +153,43 @@
   right: var(--space-md);
 }
 
-@media (max-width: 700px) {
+/* Short landscape screens (phones turned sideways): keep the side arrows but
+   trim padding and caption so the photo gets most of the height. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .lightbox {
+    padding: var(--space-sm) 5.5rem;
+  }
+
+  .lightbox__figure {
+    gap: var(--space-xs);
+  }
+
+  .lightbox__image {
+    max-height: calc(100dvh - 4.5rem);
+  }
+
+  .lightbox__title {
+    font-size: 1rem;
+  }
+
+  .lightbox__meta {
+    font-size: 0.78rem;
+  }
+
+  .lightbox__close {
+    top: var(--space-sm);
+    right: var(--space-sm);
+    width: 44px;
+    height: 44px;
+  }
+
+  .lightbox__nav {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
   /* Phones: a fixed-height bar pinned to the bottom of the screen holds
      ‹ caption ›, so the arrows stay in the same place for every photo.
      The photo is centred in the space above the bar. */

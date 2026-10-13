@@ -317,7 +317,7 @@ All responses are JSON. Errors always have the form `{"error": "message suitable
 
 - **Visual identity (FR-3, NFR-4).** A warm "candle-lit" palette (espresso backgrounds, cream text, gold accents) drawn from the restaurant photography, with Playfair Display for headings and Inter for body text. All colours, fonts and spacing are CSS custom properties in [`global.css`](frontend/src/styles/global.css), so every page stays consistent.
 - **Layout (SRS 2.4).** Plain CSS with **Flexbox and Grid** only: Grid for page sections, menu categories, the gallery, the footer and the form rows; Flexbox for navigation, buttons and cards. No CSS framework.
-- **Responsive (NFR-8).** Media-query breakpoints between 420 and 1024 px, set per component. The navigation collapses to a hamburger menu below 900 px, grids reflow to one or two columns, and form fields stack. Checked at 390 px (phone), 768 px and 1024 px (tablet) and 1440 px (desktop) with no horizontal scrolling.
+- **Responsive (NFR-8).** Media-query breakpoints between 420 and 1024 px, set per component. The navigation collapses to a hamburger menu below 900 px (and scrolls if a phone in landscape is too short for it), grids reflow to one or two columns, and form fields stack. The gallery lightbox has three layouts: a fixed bottom bar for caption and arrows on phones in portrait, a compact side-arrow layout on phones in landscape, and side arrows on tablets and desktops. Checked on 8 phones and tablets (360–1024 px wide) in both portrait and landscape, and at 1440 px desktop.
 - **Forms.** Both forms validate in the browser for instant feedback (inline messages, focus moved to the first problem), and the server re-validates everything. Server messages, such as "fully booked", are shown to the user as-is.
 - **Lightbox (FR-13).** Built on the native `<dialog>` element: keyboard arrows and on-screen buttons to move between photos, Escape / click-outside / close button to exit, page scroll locked while open, and focus returned to the thumbnail afterwards.
 - **Failure handling (NFR-6).** Network errors show a friendly message, API errors are always readable JSON, and a React error boundary replaces any unexpected crash with a "Something went wrong" page rather than a blank screen.
@@ -353,6 +353,10 @@ The site was exercised end to end with automated browser scripts (Puppeteer) in 
 
 - navigate every page and check for console errors and horizontal overflow
 - scan every page at common phone widths (320, 360, 393 and 430 px) for content cut off inside its container or running past the screen edge
+- audit 8 devices in **portrait and landscape**:
+  - phones: small Android, iPhone SE, iPhone 16, Galaxy S20 Ultra
+  - tablets: iPad Mini, Galaxy Tab S7, iPad Air, iPad Pro 12.9"
+  - checks: clipped content on every page, hero visible without scrolling, every mobile-menu link reachable, reservation form fits, lightbox photo/caption/arrows on screen and not overlapping
 - book the last free table and confirm the database row matches the confirmation
 - verify the slot then shows as fully booked
 - simulate a slot filling between selection and submission
