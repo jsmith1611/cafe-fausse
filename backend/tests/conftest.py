@@ -15,6 +15,8 @@ FIXED_NOW = datetime(2030, 1, 1, 12, 0)
 
 
 class TestConfig(Config):
+    """App settings for tests: the separate test database (override with TEST_DATABASE_URL)."""
+
     TESTING = True
     SQLALCHEMY_DATABASE_URI = os.getenv(
         "TEST_DATABASE_URL", "postgresql+psycopg://cafe:cafe@localhost:5544/cafe_fausse_test"
@@ -23,6 +25,7 @@ class TestConfig(Config):
 
 @pytest.fixture(scope="session")
 def app():
+    """One app for the whole test run, with freshly created tables that are dropped at the end."""
     app = create_app(TestConfig)
     with app.app_context():
         db.drop_all()
@@ -34,6 +37,7 @@ def app():
 
 @pytest.fixture(autouse=True)
 def clean_db(app, monkeypatch):
+    """Runs around every test: fixes the clock at FIXED_NOW, then empties the tables afterwards."""
     monkeypatch.setattr(booking, "now_local", lambda: FIXED_NOW)
     yield
     db.session.rollback()
@@ -43,10 +47,12 @@ def clean_db(app, monkeypatch):
 
 @pytest.fixture
 def client(app):
+    """Flask test client for making API requests without a running server."""
     return app.test_client()
 
 
 def reservation_payload(**overrides):
+    """A valid POST /api/reservations body; pass keyword arguments to change individual fields."""
     payload = {
         "name": "Ada Lovelace",
         "email": "ada@example.com",

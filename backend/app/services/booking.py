@@ -40,10 +40,12 @@ def now_local():
 
 
 def format_time(slot):
+    """Customer-facing time, e.g. datetime(..., 19, 0) -> '7:00 PM'."""
     return slot.strftime("%I:%M %p").lstrip("0")
 
 
 def format_date(day):
+    """Customer-facing date, e.g. 'Tuesday, October 20, 2026' (no zero-padded day)."""
     return f"{day:%A, %B} {day.day}, {day.year}"
 
 
@@ -60,6 +62,7 @@ def slots_for_date(day):
 
 
 def parse_date(value):
+    """Parse 'YYYY-MM-DD' (e.g. from ?date=) into a date; raises ApiError (400) if invalid."""
     try:
         return date.fromisoformat(value or "")
     except ValueError:
@@ -78,6 +81,7 @@ def parse_time_slot(value):
 
 
 def check_booking_window(day, now):
+    """Raise ApiError unless `day` is between today and MAX_ADVANCE_DAYS from now (restaurant time)."""
     if day < now.date():
         raise ApiError("That date has already passed. Please choose a future date.")
     if day > now.date() + timedelta(days=MAX_ADVANCE_DAYS):
@@ -132,6 +136,16 @@ def _slot_lock_key(slot):
 
 
 def _book_once(customer, guests, slot):
+    """One attempt at booking `slot`, in a single database transaction.
+
+    Steps: lock the slot, insert/update the customer, refuse a duplicate
+    booking by the same customer, pick a random free table, insert the
+    reservation and commit. Returns the new Reservation.
+
+    Raises:
+        ApiError (409): the slot is full, or this customer already holds it.
+        IntegrityError: the unique constraint fired; the caller retries.
+    """
     # Layer 1: only one booking transaction per slot at a time. Released on commit/rollback.
     db.session.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": _slot_lock_key(slot)})
 

@@ -20,6 +20,8 @@ DEMO_EMAIL_PATTERN = "demo+%@example.com"
 
 
 def register_cli(app):
+    """Attach the reset-db, fill-slot and clear-demo commands to `flask` (see module docstring)."""
+
     @app.cli.command("reset-db")
     @click.confirmation_option(prompt="This deletes ALL customers and reservations. Continue?")
     def reset_db():

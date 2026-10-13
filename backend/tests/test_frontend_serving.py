@@ -7,11 +7,14 @@ from conftest import TestConfig
 
 @pytest.fixture
 def built_client(tmp_path):
+    """Test client for an app pointed at a tiny fake React build in a temporary folder."""
     (tmp_path / "index.html").write_text("<div id='root'></div>")
     (tmp_path / "assets").mkdir()
     (tmp_path / "assets" / "app.js").write_text("console.log('ok')")
 
     class BuiltConfig(TestConfig):
+        """Test settings serving the fake build."""
+
         FRONTEND_DIST = tmp_path
 
     return create_app(BuiltConfig).test_client()

@@ -8,6 +8,7 @@ bp = Blueprint("reservations", __name__)
 
 
 def json_body():
+    """The request's JSON object, or ApiError (400) if the body is missing, malformed, or not an object."""
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
         raise ApiError("Request body must be JSON.")
@@ -23,6 +24,10 @@ def availability():
 
 @bp.post("/reservations")
 def reserve():
-    """POST /api/reservations {name, email, phone?, guests, time_slot} -> 201 confirmation."""
+    """POST /api/reservations {name, email, phone?, guests, time_slot, newsletter?}.
+
+    201 with the confirmation (including the assigned table_number);
+    400 invalid input; 409 slot fully booked or already booked by this customer.
+    """
     confirmation = create_reservation(json_body())
     return jsonify(confirmation), 201
