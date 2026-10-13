@@ -23,11 +23,13 @@ function validate(form) {
  * Reservation form (FR-6 to FR-9).
  *
  * 1. Choosing a date loads that day's time slots and remaining tables from
- *    GET /api/availability, so fully booked times are disabled up front (FR-7).
+ *    GET /api/availability, so each time is labelled with tables left or
+ *    "Fully booked" (FR-7).
  * 2. Submitting posts to /api/reservations, which re-validates, assigns a
  *    random free table, and returns a confirmation (FR-8).
- * 3. If the slot filled up in the meantime, the server's "fully booked"
- *    message is shown and the time list refreshes (FR-9).
+ * 3. Fully booked times stay selectable on purpose: the server is the one that
+ *    checks availability, and submitting a full slot shows its "fully booked,
+ *    please choose another time" message (FR-9). The list then refreshes.
  */
 export default function ReservationForm({ onConfirmed }) {
   const today = restaurantToday();
@@ -59,12 +61,16 @@ export default function ReservationForm({ onConfirmed }) {
     return () => controller.abort();
   }, [form.date, reloadKey]);
 
-  // If the chosen time is no longer bookable after a refresh, clear it.
+  // If the chosen time disappears from the list after a refresh (e.g. it has passed), clear it.
   useEffect(() => {
     if (availability.status !== "ready" || !form.timeSlot) return;
-    const slot = availability.slots.find((s) => s.time_slot === form.timeSlot);
-    if (!slot || !slot.available) setForm((f) => ({ ...f, timeSlot: "" }));
+    if (!availability.slots.some((s) => s.time_slot === form.timeSlot)) setForm((f) => ({ ...f, timeSlot: "" }));
   }, [availability, form.timeSlot]);
+
+  // Move focus to a server error once React has rendered it, so it's read out and in view.
+  useEffect(() => {
+    if (serverError) alertRef.current?.focus();
+  }, [serverError]);
 
   function update(field, value) {
     setForm((f) => ({ ...f, [field]: value, ...(field === "date" ? { timeSlot: "" } : {}) }));
@@ -105,7 +111,6 @@ export default function ReservationForm({ onConfirmed }) {
     } catch (err) {
       setServerError(err.message);
       setReloadKey((k) => k + 1); // refresh availability so a newly full slot shows as booked
-      requestAnimationFrame(() => alertRef.current?.focus());
     } finally {
       setSubmitting(false);
     }
@@ -160,17 +165,17 @@ export default function ReservationForm({ onConfirmed }) {
               className="input"
               value={form.timeSlot}
               onChange={(e) => update("timeSlot", e.target.value)}
-              disabled={availability.status !== "ready" || openSlots === 0}
+              disabled={availability.status !== "ready" || availability.slots.length === 0}
               required
             >
               <option value="">
                 {availability.status === "idle" && "Choose a date first"}
                 {availability.status === "loading" && "Checking availability…"}
                 {availability.status === "error" && "Unavailable"}
-                {availability.status === "ready" && (openSlots ? "Select a time" : "No times available")}
+                {availability.status === "ready" && (availability.slots.length ? "Select a time" : "No times available")}
               </option>
               {availability.slots.map((slot) => (
-                <option key={slot.time_slot} value={slot.time_slot} disabled={!slot.available}>
+                <option key={slot.time_slot} value={slot.time_slot}>
                   {slot.label} —{" "}
                   {slot.available
                     ? `${slot.tables_available} ${slot.tables_available === 1 ? "table" : "tables"} left`
