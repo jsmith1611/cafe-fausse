@@ -16,8 +16,6 @@
   margin: 0 auto;
   padding-block: var(--space-sm);
   list-style: none;
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 
 .menu-nav__list a {
@@ -114,11 +112,29 @@
   text-align: center;
 }
 
-@media (max-width: 860px) {
+/* Phones: all four categories visible as a 2 x 2 grid instead of a hidden sideways scroll */
+@media (max-width: 600px) {
   .menu-nav__list {
-    justify-content: flex-start;
-    gap: var(--space-md);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 var(--space-md);
+    padding-block: var(--space-xs);
+    text-align: center;
   }
+
+  .menu-nav__list a {
+    padding: 0.55rem 0; /* comfortable touch target */
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+  }
+
+  /* The sticky bar is two rows tall here, so leave more room when jumping to a category */
+  .menu-category {
+    scroll-margin-top: calc(var(--nav-height) + 110px);
+  }
+}
+
+@media (max-width: 860px) {
 
   .menu {
     gap: var(--space-xl);
