@@ -352,6 +352,7 @@ python -m pytest
 The site was exercised end to end with automated browser scripts (Puppeteer) in **Chrome, Edge and Firefox**, at desktop (1440 px) and phone (390 px, device-emulated) sizes. The scripts:
 
 - navigate every page and check for console errors and horizontal overflow
+- scan every page at common phone widths (320, 360, 393 and 430 px) for content cut off inside its container or running past the screen edge
 - book the last free table and confirm the database row matches the confirmation
 - verify the slot then shows as fully booked
 - simulate a slot filling between selection and submission
