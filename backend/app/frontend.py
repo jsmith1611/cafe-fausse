@@ -15,7 +15,7 @@ def register_frontend(app):
     @app.get("/", defaults={"path": ""})
     @app.get("/<path:path>")
     def frontend(path):
-        if path.startswith("api/"):
+        if path.startswith(("api/", "admin/")):
             abort(404)  # unknown API route: keep the JSON 404, don't return HTML
         if path and (dist / path).is_file():
             return send_from_directory(dist, path)

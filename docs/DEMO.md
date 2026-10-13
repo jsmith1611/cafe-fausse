@@ -71,6 +71,8 @@ ORDER BY time_slot;
 
 `WHERE email NOT LIKE 'demo+%'` hides the 29 prepared demo guests, so your own rows stand out. Drop it to show everything.
 
+> **Use `psql` for the database part of the video, not the staff page.** The rubric says the effect on the database "must be shown - not via a site admin page". The staff page (`/admin/reservations?key=cafe-admin`) is fine to mention as an extra, but show the rows changing with the queries above.
+
 ## Script
 
 ### 1. Introduction (≈30 s)
@@ -126,7 +128,7 @@ Talking points, picking whichever fit your time:
 - **Transactions:** a booking either fully succeeds or leaves no trace.
 - **Validation in two places:** in the browser for instant feedback, and on the server because the browser can't be trusted.
 - **Styling:** plain CSS with Flexbox and Grid, shared design tokens for a consistent theme, a mobile-first navigation pattern.
-- **Testing:** 32 automated back-end tests, plus browser testing in Chrome, Edge and Firefox at phone, tablet and desktop sizes.
+- **Testing:** 39 automated back-end tests, plus browser testing in Chrome, Edge and Firefox at phone, tablet and desktop sizes.
 - **AI tooling:** summarise what is in `ai-tooling.md`.
 
 ### 6. Close (≈15 s)

@@ -25,8 +25,11 @@ def create_app(config_class=Config):
     from .routes.newsletter import bp as newsletter_bp
     from .routes.reservations import bp as reservations_bp
 
+    from .routes.admin import bp as admin_bp
+
     for bp in (health_bp, reservations_bp, newsletter_bp):
         app.register_blueprint(bp, url_prefix="/api")
+    app.register_blueprint(admin_bp, url_prefix="/admin")
     register_frontend(app)
     register_cli(app)
     register_error_handlers(app)
