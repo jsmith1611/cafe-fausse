@@ -9,6 +9,8 @@
   border: 0;
   background: rgba(10, 8, 6, 0.95);
   color: var(--color-text);
+  /* Horizontal swipes go to our handler; vertical panning and pinch-zoom keep working */
+  touch-action: pan-y pinch-zoom;
 }
 
 .lightbox[open] {
@@ -45,6 +47,37 @@
     opacity: 0;
     transform: scale(0.98);
   }
+}
+
+/* Next/previous photos slide in from the side they came from */
+.lightbox__image.from-right {
+  animation-name: lightbox-from-right;
+}
+
+.lightbox__image.from-left {
+  animation-name: lightbox-from-left;
+}
+
+@keyframes lightbox-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+
+@keyframes lightbox-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+}
+
+/* Caption row. On larger screens the arrows inside it are positioned at the
+   screen edges (relative to the dialog); on phones they sit beside the caption. */
+.lightbox__controls {
+  display: flex;
+  justify-content: center;
+  width: 100%;
 }
 
 .lightbox__caption {
@@ -116,10 +149,29 @@
     padding: var(--space-2xl) var(--space-sm) var(--space-xl);
   }
 
+  /* Photo, caption and arrows form one centered group: ‹  caption  › */
+  .lightbox__controls {
+    display: grid;
+    grid-template-columns: 52px 1fr 52px;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
   .lightbox__nav {
-    top: auto;
-    bottom: var(--space-md);
+    position: static;
     transform: none;
+  }
+
+  .lightbox__nav--prev {
+    grid-column: 1;
+  }
+
+  .lightbox__caption {
+    grid-column: 2;
+  }
+
+  .lightbox__nav--next {
+    grid-column: 3;
   }
 
   .lightbox__image {
