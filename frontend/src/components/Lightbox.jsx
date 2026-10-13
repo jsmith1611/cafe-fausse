@@ -10,6 +10,20 @@ import "./Lightbox.css";
  */
 const SWIPE_MIN_PX = 50; // horizontal distance that counts as a swipe
 
+/**
+ * Button icons drawn as SVG on a 24x24 grid, so they sit exactly in the centre
+ * of the round buttons (text glyphs like ‹ › × carry uneven font spacing).
+ */
+const ICON_PATHS = { prev: "M15.5 5L8.5 12l7 7", next: "M8.5 5l7 7-7 7", close: "M6 6l12 12M18 6L6 18" };
+
+function Icon({ name }) {
+  return (
+    <svg className="lightbox__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d={ICON_PATHS[name]} />
+    </svg>
+  );
+}
+
 export default function Lightbox({ images, index, onClose, onNavigate }) {
   const dialogRef = useRef(null);
   const touchStart = useRef(null);
@@ -84,7 +98,7 @@ export default function Lightbox({ images, index, onClose, onNavigate }) {
       onTouchEnd={handleTouchEnd}
     >
       <button type="button" className="lightbox__close" onClick={onClose} aria-label="Close image viewer">
-        ×
+        <Icon name="close" />
       </button>
 
       <figure className="lightbox__figure" onClick={handleBackdropClick}>
@@ -99,7 +113,7 @@ export default function Lightbox({ images, index, onClose, onNavigate }) {
         <div className="lightbox__controls">
           {images.length > 1 && (
             <button type="button" className="lightbox__nav lightbox__nav--prev" onClick={() => go(-1)} aria-label="Previous image">
-              ‹
+              <Icon name="prev" />
             </button>
           )}
           <figcaption className="lightbox__caption">
@@ -119,7 +133,7 @@ export default function Lightbox({ images, index, onClose, onNavigate }) {
           </figcaption>
           {images.length > 1 && (
             <button type="button" className="lightbox__nav lightbox__nav--next" onClick={() => go(1)} aria-label="Next image">
-              ›
+              <Icon name="next" />
             </button>
           )}
         </div>
