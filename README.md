@@ -258,7 +258,7 @@ A slot is valid only if it falls on one of those times, is in the future (restau
 
 **All-or-nothing.** If a booking fails, for example because the slot is full, the whole transaction is rolled back, so no customer row is left behind for a reservation that never happened.
 
-**Availability up front.** `GET /api/availability?date=` returns every slot with tables remaining. The form uses it to label times ("7:30 PM — 12 tables left") and disable full ones, so customers rarely meet the 409 at all. If they do (someone else took the last table while they were typing), the message is shown and the list refreshes.
+**Availability up front, decision on the server.** `GET /api/availability?date=` returns every slot with tables remaining, and the form labels each time with it ("7:30 PM — 12 tables left" or "7:00 PM — Fully booked"). Fully booked times can still be selected on purpose: the server, not the browser, decides whether a booking succeeds. Submitting a full slot returns the 409 and the form shows "Sorry, 7:00 PM on … is fully booked. Please choose another time." (FR-9). The same message appears if someone else takes the last table while a customer is filling in the form, and the time list then refreshes.
 
 ---
 
@@ -378,7 +378,7 @@ On an emulated 25 Mbps connection with an empty cache:
 | FR-4 | Links to Menu, Reservations, About, Gallery | [Navbar.jsx](frontend/src/components/Navbar.jsx), Home "Explore" cards, Footer |
 | FR-5 | Menu by category with exact items and prices | [menu.js](frontend/src/data/menu.js), [Menu.jsx](frontend/src/pages/Menu.jsx) |
 | FR-6 | Form: time slot, guests, name, email, optional phone | [ReservationForm.jsx](frontend/src/components/ReservationForm.jsx) |
-| FR-7 | Validate slot is valid and available | `validate_slot` and `get_availability` in [booking.py](backend/app/services/booking.py); full slots disabled in the UI |
+| FR-7 | Validate slot is valid and available | `validate_slot`, `get_availability` and the free-table check in [booking.py](backend/app/services/booking.py); full slots labelled "Fully booked" in the UI |
 | FR-8 | Assign a random table (of 30) when available | `_book_once` in [booking.py](backend/app/services/booking.py) |
 | FR-9 | Success message / fully-booked error | [ReservationConfirmation.jsx](frontend/src/components/ReservationConfirmation.jsx); 409 message in the form |
 | FR-10 | History of Café Fausse | [About.jsx](frontend/src/pages/About.jsx) (SRS text verbatim) |

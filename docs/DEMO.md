@@ -99,7 +99,7 @@ Use the navbar to move between pages; it is the same on every page.
 
 ### 4. Reservation (≈2 min)
 
-1. Go to **Reservations**. Show that the time list is disabled until a date is chosen.
+1. Go to **Reservations**. Show that the time list is inactive until a date is chosen.
 2. Click **Reserve Table** with the form empty to show the validation messages.
 3. Pick your demo date. Point out that every slot shows tables remaining, and that **8:00 PM shows "1 table left"**.
 4. Choose 8:00 PM, 4 guests, your name, `jordan@example.com` (the newsletter email) and a phone number. Submit.
@@ -108,9 +108,9 @@ Use the navbar to move between pages; it is the same on every page.
    - **Q2:** the reservation row with the same table number as on screen.
    - **Q1:** the existing customer row has been updated with your name and phone, still a single row for that email, and `newsletter_signup` is still `t`.
    - **Q3:** the 8:00 PM slot now shows `30` booked, `0` free.
-7. Click **Make Another Reservation**, choose the same date, and show that **8:00 PM is now "Fully booked" and cannot be selected**.
-
-*Optional, to show the server-side check:* fill in the form with a **new** email (e.g. `alex@example.com`) and select 7:00 PM, but don't submit yet. In terminal 4 run `flask fill-slot YYYY-MM-DDT19:00`, then submit the form. The site shows "Sorry, 7:00 PM … is fully booked. Please choose another time." and refreshes the list. **Q1** shows no row for `alex@example.com`, because a failed booking saves nothing.
+7. **Show the fully-booked error message (FR-9).** Click **Make Another Reservation**, choose the same date, and point out that 8:00 PM is now labelled **"Fully booked"**. Select it anyway, enter a **new** email (e.g. `alex@example.com`) and a name, and submit. The server checks availability and the site shows **"Sorry, 8:00 PM on … is fully booked. Please choose another time."**
+8. **Switch to `psql` and run Q1:** there is no row for `alex@example.com`, because a booking that fails saves nothing (the whole transaction is rolled back).
+9. Change the time to an open slot and submit to show that the same form then books normally.
 
 ### 5. Implementation decisions (≈1.5–2 min)
 
