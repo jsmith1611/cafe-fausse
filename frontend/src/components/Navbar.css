@@ -153,6 +153,10 @@
     align-items: stretch;
     gap: 0;
     padding: var(--space-sm) var(--space-md) var(--space-lg);
+    /* On short screens (phones in landscape) the menu scrolls rather than running off-screen */
+    max-height: calc(100dvh - var(--nav-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: rgba(20, 17, 14, 0.98);
     border-bottom: 1px solid var(--color-border);
     visibility: hidden;
