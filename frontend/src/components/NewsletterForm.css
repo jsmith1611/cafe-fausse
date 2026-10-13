@@ -1,15 +1,19 @@
+/* Input and button sit side by side when there's room. When the column is too
+   narrow for the input's full placeholder (14rem), the button wraps beneath it
+   and both stretch to full width. */
 .newsletter__row {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-xs);
 }
 
 .newsletter__row .input {
-  flex: 1 1 auto;
+  flex: 1 1 14rem;
   min-width: 0;
 }
 
 .newsletter__row .btn {
-  flex: 0 0 auto;
+  flex: 1 0 auto;
 }
 
 .newsletter__status {
@@ -20,10 +24,4 @@
 
 .newsletter__status.is-success {
   color: var(--color-success);
-}
-
-@media (max-width: 420px) {
-  .newsletter__row {
-    flex-direction: column;
-  }
 }

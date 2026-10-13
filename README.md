@@ -130,6 +130,23 @@ SELECT * FROM reservations ORDER BY reservation_id;
 
 [docs/DEMO.md](docs/DEMO.md) has a full set of queries, including tables-remaining per slot.
 
+### Staff reservations page
+
+A read-only page for restaurant staff lists reservations grouped by date. It shows tables booked and free for each time slot, plus each guest's contact details and newsletter status:
+
+```
+http://localhost:5173/admin/reservations?key=cafe-admin     (dev server)
+http://localhost:5000/admin/reservations?key=cafe-admin     (Flask directly)
+```
+
+| Add to the URL | Shows |
+| --- | --- |
+| *(nothing)* | Upcoming reservations, today onwards |
+| `&date=2026-10-20` | One date |
+| `&all=1` | Everything, including past dates |
+
+The key comes from `ADMIN_KEY` in `backend/.env`; a wrong or missing key returns 401, and an empty `ADMIN_KEY` disables the page. It is a simple shared key suited to a local school project, not a full login system, so change it if the app is ever exposed beyond your own machine.
+
 ### Helper commands
 
 Run from `backend/` with the virtual environment active:
@@ -164,13 +181,14 @@ cafe-fausse/
 │   │   ├── __init__.py         app factory, JSON error handlers
 │   │   ├── config.py           settings from environment variables
 │   │   ├── models.py           Customer and Reservation tables
-│   │   ├── routes/             health, reservations, newsletter endpoints
+│   │   ├── routes/             health, reservations, newsletter, admin endpoints
+│   │   ├── templates/admin/    server-rendered staff reservations page
 │   │   ├── services/           booking.py (availability + table assignment),
 │   │   │                       customers.py (upsert), newsletter.py, validation.py
 │   │   ├── frontend.py         serves the built React app (single-server mode)
 │   │   └── cli.py              reset-db, fill-slot, clear-demo
 │   ├── migrations/             Alembic migration that creates the schema
-│   └── tests/                  pytest suite (32 tests)
+│   └── tests/                  pytest suite (39 tests)
 └── frontend/
     ├── public/images/          optimised WebP photography
     └── src/
@@ -317,7 +335,7 @@ cd backend
 python -m pytest
 ```
 
-32 tests run against the separate `cafe_fausse_test` database, with the clock fixed so date rules are deterministic. They cover:
+39 tests run against the separate `cafe_fausse_test` database, with the clock fixed so date rules are deterministic. They cover:
 
 - slot rules (opening hours, Sunday hours, 30-minute boundaries, past dates, the 90-day window)
 - successful bookings and random table assignment
@@ -327,6 +345,7 @@ python -m pytest
 - the newsletter: valid and invalid emails, repeat sign-ups, and the reservation opt-in
 - JSON error responses
 - single-server static file serving
+- the staff page: key check, date and upcoming/all filters, per-slot counts, HTML escaping
 
 ### Browser testing
 
@@ -391,7 +410,7 @@ The SRS leaves some details open; these are the choices made, all easy to change
 - **One table per reservation, 1–8 guests.** Larger parties are asked to call, as most restaurants do.
 - **Bookings open 90 days ahead** and use restaurant time (America/New_York), regardless of the visitor's own time zone.
 - **No emails are sent.** The confirmation is shown on screen, and the newsletter list is stored for future marketing (FR-16).
-- **No admin page.** The SRS assigns no functional requirement to administrators; reservations can be inspected directly in PostgreSQL.
+- **A minimal staff page, not a full admin system.** The SRS lists administrators as users (section 2.3) but gives them no functional requirements, so staff get a read-only reservations page protected by a shared key. Content such as the menu is edited in `frontend/src/data/`.
 - **Founder portraits** are shown as monograms rather than stock photos, so no real person is presented as a fictional founder.
 
 ---

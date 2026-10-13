@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Reservations Admin | Café Fausse</title>
+    <style>
+      :root {
+        --bg: #14110e;
+        --surface: #1d1814;
+        --surface-2: #28211b;
+        --text: #f3ece0;
+        --muted: #b8ab97;
+        --gold: #c9a45c;
+        --border: rgba(201, 164, 92, 0.22);
+        --full: #f0a093;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 2rem 1rem 4rem;
+        background: var(--bg);
+        color: var(--text);
+        font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      main { max-width: 1200px; margin: 0 auto; }
+      h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; margin: 0; }
+      h1 { font-size: 1.9rem; }
+      h2 { font-size: 1.35rem; margin-bottom: 0.75rem; }
+      a { color: var(--gold); }
+      .muted { color: var(--muted); }
+      header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.5rem; }
+      .eyebrow { color: var(--gold); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+      .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+      .filters input, .filters button, .filters a {
+        min-height: 38px; padding: 0 0.8rem; border: 1px solid var(--border); border-radius: 4px;
+        background: var(--surface); color: var(--text); font: inherit; color-scheme: dark;
+      }
+      .filters button { background: var(--gold); border-color: var(--gold); color: var(--bg); font-weight: 600; cursor: pointer; }
+      .filters a { display: inline-flex; align-items: center; text-decoration: none; }
+      .filters a.active { border-color: var(--gold); color: var(--gold); }
+      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 2rem; }
+      .stat { padding: 1rem; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); }
+      .stat b { display: block; font-size: 1.8rem; font-family: Georgia, serif; font-weight: 400; color: var(--gold); }
+      section.day { margin-bottom: 2.5rem; }
+      .slots { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+      .slot { padding: 0.4rem 0.75rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 0.85rem; }
+      .slot.full { border-color: var(--full); color: var(--full); }
+      .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 4px; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { padding: 0.6rem 0.8rem; text-align: left; white-space: nowrap; }
+      th { background: var(--surface-2); color: var(--muted); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+      tbody tr:nth-child(even) { background: var(--surface); }
+      td.num { text-align: right; font-variant-numeric: tabular-nums; }
+      .empty { padding: 2rem; border: 1px dashed var(--border); border-radius: 4px; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <div class="eyebrow">Café Fausse · Staff only</div>
+          <h1>{{ scope }}</h1>
+        </div>
+        <form class="filters" method="get">
+          <input type="hidden" name="key" value="{{ key }}" />
+          <label class="muted" for="date">Date</label>
+          <input id="date" type="date" name="date" value="{{ selected_date }}" />
+          <button type="submit">Show</button>
+          <a href="?key={{ key | urlencode }}" class="{{ 'active' if not selected_date and not show_all }}">Upcoming</a>
+          <a href="?key={{ key | urlencode }}&amp;all=1" class="{{ 'active' if show_all }}">All</a>
+        </form>
+      </header>
+
+      <div class="stats">
+        <div class="stat"><b>{{ overview.totals.reservations }}</b><span class="muted">reservations shown</span></div>
+        <div class="stat"><b>{{ overview.totals.guests }}</b><span class="muted">guests expected</span></div>
+        <div class="stat"><b>{{ overview.totals.customers }}</b><span class="muted">customers on file</span></div>
+        <div class="stat"><b>{{ overview.totals.subscribers }}</b><span class="muted">newsletter subscribers</span></div>
+      </div>
+
+      {% for day in overview.days %}
+        <section class="day">
+          <h2>{{ day.date_label }}</h2>
+          <div class="slots" aria-label="Tables booked per time slot">
+            {% for slot in day.slots %}
+              <span class="slot {{ 'full' if slot.free == 0 }}">
+                {{ slot.label }}: {{ slot.booked }} booked · {{ slot.free }} free · {{ slot.guests }} guests
+              </span>
+            {% endfor %}
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th><th>Time</th><th>Table</th><th>Guests</th><th>Name</th>
+                  <th>Email</th><th>Phone</th><th>Newsletter</th><th>Booked at</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for r in day.reservations %}
+                  <tr>
+                    <td class="num">{{ r.reservation_id }}</td>
+                    <td>{{ r.time_label }}</td>
+                    <td class="num">{{ r.table_number }}</td>
+                    <td class="num">{{ r.guests }}</td>
+                    <td>{{ r.name or "—" }}</td>
+                    <td><a href="mailto:{{ r.email }}">{{ r.email }}</a></td>
+                    <td>{{ r.phone or "—" }}</td>
+                    <td>{{ "Yes" if r.newsletter else "No" }}</td>
+                    <td class="muted">{{ r.booked_at }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      {% else %}
+        <p class="empty muted">No reservations found for this view.</p>
+      {% endfor %}
+    </main>
+  </body>
+</html>

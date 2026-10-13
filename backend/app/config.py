@@ -18,3 +18,6 @@ class Config:
     # Built React app (`npm run build`). If present, Flask serves it so the whole
     # site runs from one server; in development the Vite dev server is used instead.
     FRONTEND_DIST = Path(os.getenv("FRONTEND_DIST", REPO_ROOT / "frontend" / "dist"))
+    # Shared key for the read-only admin page (/admin/reservations?key=...).
+    # If empty, the admin page is disabled.
+    ADMIN_KEY = os.getenv("ADMIN_KEY", "")

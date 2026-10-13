@@ -33,7 +33,7 @@ It also flagged decisions the SRS leaves open. I made those calls: run PostgreSQ
 
 Each phase was developed on its own feature branch and submitted as a GitHub pull request with a summary and test notes, which I reviewed and merged. Claude wrote the code, and I reviewed the running site in my browser after each phase and gave feedback.
 
-**3. Testing.** I asked Claude to verify its work rather than just write it. Besides 32 pytest tests, it:
+**3. Testing.** I asked Claude to verify its work rather than just write it. Besides 39 pytest tests, it:
 
 - wrote browser automation scripts (Puppeteer) that loaded every page in Chrome, Edge and Firefox at phone, tablet and desktop sizes
 - took screenshots and reviewed them
