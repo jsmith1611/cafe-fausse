@@ -18,6 +18,7 @@ export const RESTAURANT = {
   ],
 };
 
+/** The five pages, in menu order; used by the navbar and footer (FR-4). */
 export const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/menu", label: "Menu" },
@@ -26,6 +27,7 @@ export const NAV_LINKS = [
   { to: "/gallery", label: "Gallery" },
 ];
 
-export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+/** Google Maps search link for the address (opens in a new tab from ContactDetails). */
+export const mapsUrl =`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   `${RESTAURANT.address.street}, ${RESTAURANT.address.city}`
 )}`;

@@ -3,6 +3,7 @@
  * behind the scenes. Images without a `credit` were supplied with the project
  * brief; the rest are from Unsplash (free to use under the Unsplash License).
  */
+/** Filter buttons on the Gallery page; `id` matches each image's `category` ("all" shows everything). */
 export const GALLERY_CATEGORIES = [
   { id: "all", label: "All" },
   { id: "interior", label: "Interior" },
@@ -10,8 +11,14 @@ export const GALLERY_CATEGORIES = [
   { id: "events", label: "Events & Behind the Scenes" },
 ];
 
+/** Credit for an Unsplash photo: photographer name and the photo's page. */
 const unsplash = (name, slug) => ({ name, url: `https://unsplash.com/photos/${slug}` });
 
+/**
+ * Photos in display order. `width`/`height` are the file's real pixel size
+ * (lets the browser reserve space before the image loads); update them if a
+ * file is replaced. `alt` is read by screen readers; `title` is the caption.
+ */
 export const GALLERY_IMAGES = [
   {
     src: "/images/home-cafe-fausse.webp",

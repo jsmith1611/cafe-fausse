@@ -3,9 +3,9 @@
  * backend/app/services/booking.py; the server remains the source of truth
  * and re-validates every request.
  */
-export const MAX_GUESTS = 8;
-export const MAX_ADVANCE_DAYS = 90;
-export const RESTAURANT_TIME_ZONE = "America/New_York";
+export const MAX_GUESTS = 8; // largest party bookable online (Guests dropdown)
+export const MAX_ADVANCE_DAYS = 90; // how far ahead the date picker allows
+export const RESTAURANT_TIME_ZONE = "America/New_York"; // "today" is the restaurant's today, not the visitor's
 
 /** Today's date in the restaurant's time zone, as YYYY-MM-DD. */
 export function restaurantToday() {

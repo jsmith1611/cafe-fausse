@@ -1,6 +1,12 @@
 /**
  * Thin wrapper around fetch for the Café Fausse API.
  * Always resolves to parsed JSON or throws an Error with a user-friendly message.
+ *
+ * @param {string} path API path after /api, e.g. "/availability?date=2026-10-20".
+ * @param {RequestInit} [options] Passed to fetch (method, body, signal, ...).
+ * @returns {Promise<object>} The parsed JSON response.
+ * @throws {Error} With the server's "error" message for a failed request, a connection
+ *   message if the server can't be reached, or the original AbortError if cancelled.
  */
 export async function apiRequest(path, options = {}) {
   let response;
