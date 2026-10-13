@@ -10,7 +10,15 @@ PHONE_RE = re.compile(r"^[0-9+()\-.\s]{7,20}$")
 
 
 class ApiError(Exception):
-    """An expected, user-facing error with an HTTP status code."""
+    """An expected, user-facing error with an HTTP status code.
+
+    Raised anywhere in a request; the handler in app/__init__.py rolls back
+    the database session and returns {"error": message} with `status`.
+
+    Args:
+        message: text shown to the customer as-is.
+        status: HTTP status code (400 invalid input, 404, 409 conflict, ...).
+    """
 
     def __init__(self, message, status=400):
         super().__init__(message)
@@ -19,6 +27,7 @@ class ApiError(Exception):
 
 
 def clean_email(value):
+    """Required email: trimmed, lower-cased, max 255 chars, shaped like name@domain.tld (FR-15)."""
     email = (value or "").strip().lower()
     if not email:
         raise ApiError("Please enter your email address.")
@@ -28,7 +37,8 @@ def clean_email(value):
 
 
 def clean_name(value, required=True):
-    name = " ".join((value or "").split())  # trim and collapse inner whitespace
+    """Customer name, whitespace-normalised, max 100 chars; returns None if blank and not required."""
+    name =" ".join((value or "").split())  # trim and collapse inner whitespace
     if not name:
         if required:
             raise ApiError("Please enter the name for the reservation.")
@@ -39,7 +49,8 @@ def clean_name(value, required=True):
 
 
 def clean_phone(value):
-    phone = (value or "").strip()
+    """Optional phone: None if blank, else 7-20 chars of digits/spaces/+()-. with at least 7 digits."""
+    phone =(value or "").strip()
     if not phone:
         return None  # phone is optional (FR-6)
     if not PHONE_RE.match(phone) or sum(c.isdigit() for c in phone) < 7:
@@ -48,6 +59,7 @@ def clean_phone(value):
 
 
 def clean_guests(value, max_guests):
+    """Party size as an int between 1 and `max_guests`; larger parties are told to call."""
     try:
         guests = int(value)
     except (TypeError, ValueError):

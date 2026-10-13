@@ -9,6 +9,7 @@ bp = Blueprint("health", __name__)
 
 @bp.get("/health")
 def health():
+    """GET /api/health -> 200 {"status": "ok", "database": "ok"}, or 503 if the database is unreachable."""
     try:
         db.session.execute(text("SELECT 1"))
         database = "ok"

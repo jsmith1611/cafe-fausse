@@ -15,6 +15,10 @@ bp = Blueprint("admin", __name__)
 
 
 def require_admin_key():
+    """Raise ApiError unless ?key= matches ADMIN_KEY (404 if no key is configured, 401 if wrong).
+
+    Uses a constant-time comparison so the key can't be guessed from response timing.
+    """
     expected = current_app.config["ADMIN_KEY"]
     if not expected:
         raise ApiError("The admin page is disabled. Set ADMIN_KEY in backend/.env to enable it.", status=404)
@@ -24,6 +28,11 @@ def require_admin_key():
 
 @bp.get("/reservations")
 def reservations():
+    """GET /admin/reservations?key=... -> HTML overview of reservations.
+
+    Optional filters: date=YYYY-MM-DD (one day) or all=1 (include past dates).
+    Default: today onwards.
+    """
     require_admin_key()
     day = parse_date(request.args["date"]) if request.args.get("date") else None
     show_all = request.args.get("all") == "1"

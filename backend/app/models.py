@@ -8,15 +8,23 @@ from datetime import datetime, timezone
 
 from .extensions import db
 
-TOTAL_TABLES = 30
-MAX_GUESTS = 8
+TOTAL_TABLES = 30  # tables in the dining room (SRS FR-8)
+MAX_GUESTS = 8  # largest party bookable online; larger groups are asked to call
 
 
 def _utcnow():
+    """Current time in UTC, used as the default for `created_at` columns."""
     return datetime.now(timezone.utc)
 
 
 class Customer(db.Model):
+    """A person who has reserved a table and/or subscribed to the newsletter.
+
+    Columns: customer_id, customer_name, email (unique), phone_number,
+    newsletter_signup, created_at. Rows are created or updated by
+    `services.customers.upsert_customer`, keyed on email.
+    """
+
     __tablename__ = "customers"
 
     customer_id = db.Column(db.Integer, primary_key=True)
@@ -34,6 +42,13 @@ class Customer(db.Model):
 
 
 class Reservation(db.Model):
+    """One table booked for one 30-minute time slot.
+
+    Columns: reservation_id, customer_id (FK to customers), time_slot,
+    table_number (1-30), number_of_guests (1-8), created_at. Created only by
+    `services.booking.create_reservation`.
+    """
+
     __tablename__ = "reservations"
     __table_args__ = (
         # The core double-booking guard (NFR-5): the database itself refuses a

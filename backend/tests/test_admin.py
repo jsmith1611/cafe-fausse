@@ -12,15 +12,19 @@ KEY = "test-admin-key"
 
 
 class AdminConfig(TestConfig):
+    """Test settings with a known admin key."""
+
     ADMIN_KEY = KEY
 
 
 @pytest.fixture
 def admin_client(app):
+    """Test client for an app that has the admin page enabled."""
     return create_app(AdminConfig).test_client()
 
 
 def page(admin_client, **params):
+    """GET the admin page with the correct key unless `key` is overridden; extra kwargs become query params."""
     params.setdefault("key", KEY)
     return admin_client.get("/admin/reservations", query_string=params)
 
@@ -33,6 +37,8 @@ def test_requires_correct_key(admin_client):
 
 def test_disabled_when_no_key_configured(app):
     class NoKey(TestConfig):
+        """Settings with ADMIN_KEY left empty, which disables the page."""
+
         ADMIN_KEY = ""
 
     resp = create_app(NoKey).test_client().get("/admin/reservations", query_string={"key": ""})
