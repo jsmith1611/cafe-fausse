@@ -74,3 +74,15 @@ AI tooling was most valuable when I treated it like a fast collaborator whose wo
 - making the product decisions myself
 - asking it to prove that things work (tests, screenshots, database queries)
 - checking the running site with my own eyes
+
+## Other prompts after testing myself
+
+- The category buttons on the menu page were cut off in mobile in portrait orientation, the styling had to be updated to fix this
+
+- The lightbox arrows were not centered in the circles they were in, also I moved them to a fixed bottom so they didn't move when navigating through the photos
+
+- The AI agent originally had greyed out time slots that were already fully booked so a user couldn't even select them. I allowed them to be selected to properly demonstrate the error message that was one of the requirements
+
+- A few more styling changes were needed after checking the layout for other devices sizes in landscape
+
+- I asked the AI to update the documentation
