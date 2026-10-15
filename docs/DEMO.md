@@ -5,7 +5,7 @@ A walkthrough for the recorded presentation (target 6–8 minutes, rubric allows
 - all five pages and the navigation between them
 - the newsletter sign-up
 - a working reservation system
-- the effect of each action **on the database itself**, shown in `psql` rather than an admin page
+- the effect of each action **on the database itself**, shown in pgAdmin's Query Tool rather than an admin page
 - a discussion of implementation decisions
 
 ## Before you hit record
@@ -26,21 +26,19 @@ A walkthrough for the recorded presentation (target 6–8 minutes, rubric allows
    cd frontend
    npm run dev
    ```
-4. **Open a database shell** (terminal 3) and keep it visible next to the browser:
-   ```bash
-   docker exec -it cafe-fausse-db psql -U cafe -d cafe_fausse
-   ```
-   In `psql`, turn on aligned output that fits the screen:
-   ```sql
-   \pset pager off
-   ```
+4. **Open pgAdmin's Query Tool** and keep it visible next to the browser:
+   - Switch to the **Query Tool Workspace** (hover the icons in the narrow bar on the far left to find it). It hides the object tree so queries and results get the full width.
+   - Connect to server **Café Fausse** (host `localhost`, port **5544**), database **`cafe_fausse`**, user `cafe`, password `cafe`. The tab title should end in `cafe_fausse/cafe@…`.
+   - Paste the queries below. During the demo, **highlight one query and press F5** so the Data Output shows only that result.
+
+   *Prefer a terminal?* `docker exec -it cafe-fausse-db psql -U cafe -d cafe_fausse` works too; run `\pset pager off` first.
 5. **Pick a demo date**: any Monday–Saturday within the next 90 days. Below it is written as `YYYY-MM-DD`; replace it with your date.
 6. **Prepare a nearly full slot** (terminal 4, `backend/` with the venv active), so you can show the "fully booked" path without making 30 bookings by hand:
    ```bash
    flask fill-slot YYYY-MM-DDT20:00 --leave 1
    ```
    This books 29 of the 30 tables at 8:00 PM with "Demo Guest" customers.
-7. Open **http://localhost:5173** in the browser and set the zoom so the page and the `psql` window are both readable.
+7. Open **http://localhost:5173** in the browser and place it beside pgAdmin (Win + ← / Win + →). Set the zoom so both are readable on the recording.
 8. Have your **government-issued ID** within reach.
 
 ## Queries to paste during the demo
@@ -64,14 +62,20 @@ FROM reservations
 GROUP BY time_slot
 ORDER BY time_slot;
 
--- Q4: the schema and its integrity constraints
-\d customers
-\d reservations
+-- Q4: integrity constraints on both tables (unique email, one booking per table per slot, ...)
+SELECT conrelid::regclass AS table_name,
+       conname            AS constraint_name,
+       pg_get_constraintdef(oid) AS definition
+FROM pg_constraint
+WHERE conrelid IN ('customers'::regclass, 'reservations'::regclass)
+ORDER BY 1, 2;
 ```
+
+In `psql`, `\d customers` and `\d reservations` show the same information; those `\d` commands don't work in pgAdmin.
 
 `WHERE email NOT LIKE 'demo+%'` hides the 29 prepared demo guests, so your own rows stand out. Drop it to show everything.
 
-> **Use `psql` for the database part of the video, not the staff page.** The rubric says the effect on the database "must be shown - not via a site admin page". The staff page (`/admin/reservations?key=cafe-admin`) is fine to mention as an extra, but show the rows changing with the queries above.
+> **Use pgAdmin (or `psql`) for the database part of the video, not the staff page.** The rubric says the effect on the database "must be shown - not via a site admin page". The staff page (`/admin/reservations?key=cafe-admin`) is fine to mention as an extra, but show the rows changing with the queries above.
 
 ## Script
 
@@ -94,7 +98,7 @@ Use the navbar to move between pages; it is the same on every page.
 
 1. In the footer, type `not-an-email` and press **Subscribe**. Point out the validation message; nothing is sent.
 2. Enter a real-looking address, e.g. `jordan@example.com`, and press **Subscribe**. Show the thank-you message.
-3. **Switch to `psql` and run Q1.** A new row appears with `newsletter_signup = t` and no name, because newsletter-only subscribers aren't asked for one.
+3. **Switch to pgAdmin and run Q1.** A new row appears with `newsletter_signup = t` and no name, because newsletter-only subscribers aren't asked for one.
 4. Subscribe with the same email again to show the friendly "already on our list" message, then run Q1 again: still one row, no duplicate.
 
 ### 4. Reservation (≈2 min)
@@ -104,12 +108,12 @@ Use the navbar to move between pages; it is the same on every page.
 3. Pick your demo date. Point out that every slot shows tables remaining, and that **8:00 PM shows "1 table left"**.
 4. Choose 8:00 PM, 4 guests, your name, `jordan@example.com` (the newsletter email) and a phone number. Submit.
 5. Show the confirmation: date, time, guests, the **randomly assigned table number**, and the confirmation number.
-6. **Switch to `psql`:**
+6. **Switch to pgAdmin:**
    - **Q2:** the reservation row with the same table number as on screen.
    - **Q1:** the existing customer row has been updated with your name and phone, still a single row for that email, and `newsletter_signup` is still `t`.
    - **Q3:** the 8:00 PM slot now shows `30` booked, `0` free.
 7. **Show the fully-booked error message (FR-9).** Click **Make Another Reservation**, choose the same date, and point out that 8:00 PM is now labelled **"Fully booked"**. Select it anyway, enter a **new** email (e.g. `alex@example.com`) and a name, and submit. The server checks availability and the site shows **"Sorry, 8:00 PM on … is fully booked. Please choose another time."**
-8. **Switch to `psql` and run Q1:** there is no row for `alex@example.com`, because a booking that fails saves nothing (the whole transaction is rolled back).
+8. **Switch to pgAdmin and run Q1:** there is no row for `alex@example.com`, because a booking that fails saves nothing (the whole transaction is rolled back).
 9. Change the time to an open slot and submit to show that the same form then books normally.
 
 ### 5. Implementation decisions (≈1.5–2 min)
